@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ثبت ساعت و اضافه کاری</title>
+    
+    <!-- تنظیمات اختصاصی PWA و مرورگر موبایل -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10b981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="اضافه کاری">
+    
+    <!-- آیکون‌ها -->
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <!-- استایل‌ها -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- هدر بالای صفحه -->
+    <header class="app-header">
+        <div class="brand">
+            <img src="icons/favicon.svg" alt="لوگو" class="brand-icon">
+            <span class="brand-title">ثبت اضافه کاری</span>
+        </div>
+        <div class="header-date" id="headerDateText">امروز ...</div>
+    </header>
+
+    <!-- پیام بازخورد موقت شناور (Toast) -->
+    <div id="toastFeedback" class="toast-feedback">ورود ثبت شد ✓</div>
+
+    <!-- ==================== تب ۱: صفحه اصلی (دکمه بزرگ) ==================== -->
+    <main id="tabHome" class="tab-content active">
+
+        <!-- هشدار زرد: ثبت نشدن عنوان اضافه کاری دیروز -->
+        <div id="missingReasonAlert" class="alert-banner alert-yellow" style="display: none;">
+            <div class="alert-info">
+                <span>⚠️</span>
+                <span id="missingReasonAlertText">عنوان اضافه کاری روز گذشته هنوز ثبت نشده است.</span>
+            </div>
+            <button class="alert-btn" id="btnOpenMissingReason">ثبت عنوان</button>
+        </div>
+
+        <!-- هشدار نارنجی: فراموشی ثبت خروج روز قبل -->
+        <div id="staleCheckInAlert" class="alert-banner alert-orange" style="display: none;">
+            <div class="alert-info">
+                <span>⏱️</span>
+                <span>خروج ثبت‌نشده از روز قبل وجود دارد!</span>
+            </div>
+            <button class="alert-btn" id="btnResolveStaleCheckIn">ثبت خروج</button>
+        </div>
+
+        <!-- بخش دکمه بسیار بزرگ -->
+        <section class="hero-section">
+            <div class="punch-container">
+                <button id="bigPunchButton" class="big-punch-button state-checkin" aria-label="ثبت تردد">
+                    <span id="punchIcon" class="punch-icon">🟢</span>
+                    <span id="punchText" class="punch-text">ثبت ورود</span>
+                    <span id="punchHint" class="punch-hint">برای ثبت لمس کنید</span>
+                </button>
+                <div class="punch-ripple"></div>
+            </div>
+
+            <!-- وضعیت زنده -->
+            <div class="live-status-pill">
+                <span id="liveStatusDot" class="pulse-dot idle"></span>
+                <span id="liveStatusText">در حال حاضر خارج از محل کار هستید</span>
+            </div>
+            <div id="liveStopwatchText" class="live-stopwatch"></div>
+        </section>
+
+        <!-- کارت‌های آمار اضافه کاری امروز و ماه -->
+        <section class="metrics-grid">
+            <div class="metric-card highlight">
+                <span class="metric-title">اضافه کاری امروز</span>
+                <span id="todayOvertimeValue" class="metric-value">۰ دقیقه</span>
+                <span id="todayWorkTotalSub" class="metric-sub">از مجموع ۰ ساعت کار</span>
+            </div>
+
+            <div class="metric-card">
+                <span class="metric-title">اضافه کاری این ماه</span>
+                <span id="monthOvertimeValue" class="metric-value">۰ ساعت</span>
+                <span id="monthDaysCountSub" class="metric-sub">در ۰ روز کاری</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== تب ۲: تاریخچه و ویرایش ==================== -->
+    <section id="tabHistory" class="tab-content">
+        <div class="history-header">
+            <h2 style="font-size: 1.1rem; font-weight: 800;">تاریخچه ثبت تردد</h2>
+            <button id="btnManualAdd" class="btn-manual-add">
+                <span>+</span>
+                <span>ثبت دستی</span>
+            </button>
+        </div>
+
+        <div id="historyListContainer" class="history-list">
+            <!-- رکوردهای تاریخچه به صورت پویا با جاوااسکریپت تزریق می‌شوند -->
+        </div>
+    </section>
+
+    <!-- ==================== تب ۳: گزارش ماهانه و خروجی ==================== -->
+    <section id="tabReports" class="tab-content">
+        <div class="report-filter-bar">
+            <label for="reportMonthSelect" style="font-size: 0.88rem; font-weight: 600; white-space: nowrap;">انتخاب ماه:</label>
+            <select id="reportMonthSelect" class="form-select"></select>
+        </div>
+
+        <div class="report-summary-box">
+            <div class="report-summary-header">
+                <span style="font-weight: 700; font-size: 1rem;" id="reportMonthHeading">گزارش ماه جاری</span>
+                <span id="reportTotalDaysBadge" style="font-size: 0.8rem; color: var(--text-secondary);">۰ روز ثبت شده</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">کل ساعت کارکرد:</span>
+                    <div id="reportTotalWorkHours" style="font-size: 1.1rem; font-weight: 800;">۰ ساعت</div>
+                </div>
+                <div>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">کل اضافه کاری:</span>
+                    <div id="reportTotalOvertimeHours" style="font-size: 1.1rem; font-weight: 800; color: #34d399;">۰ ساعت</div>
+                </div>
+            </div>
+
+            <div class="payout-estimate">
+                <div>
+                    <span style="font-size: 0.78rem; color: #a7f3d0; font-weight: 500;">تخمین مبلغ اضافه کاری:</span>
+                    <div id="reportPayoutEstimate" class="payout-amount">۰ تومان</div>
+                </div>
+                <span style="font-size: 0.72rem; color: var(--text-muted);">بر مبنای ضریب قانون کار</span>
+            </div>
+
+            <div class="export-btn-group">
+                <button id="btnExportCsv" class="btn-export">
+                    <span>📥</span>
+                    <span>خروجی اکسل (CSV)</span>
+                </button>
+                <button id="btnPrintReport" class="btn-export">
+                    <span>🖨️</span>
+                    <span>چاپ / ذخیره PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <h3 style="font-size: 0.95rem; font-weight: 700; margin: 16px 0 10px 0;">ریز کارکرد روزانه</h3>
+        <div id="reportDetailsList" class="history-list"></div>
+    </section>
+
+    <!-- ==================== تب ۴: تنظیمات ==================== -->
+    <section id="tabSettings" class="tab-content">
+        <h2 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 16px;">تنظیمات کارکرد و اعلان‌ها</h2>
+
+        <div class="settings-section">
+            <div class="setting-card">
+                <label class="setting-card-title" for="setNormalHours">ساعت کاری عادی روزانه</label>
+                <p class="setting-card-desc">ساعات کارکرد مازاد بر این مقدار به عنوان اضافه کاری محاسبه می‌شود (قانون کار: ۸ ساعت).</p>
+                <input type="number" id="setNormalHours" class="form-input" min="1" max="18" value="8">
+            </div>
+
+            <div class="setting-card">
+                <label class="setting-card-title" for="setNotifyTime">ساعت یادآوری شبانه</label>
+                <p class="setting-card-desc">در این ساعت، اگر در طول روز اضافه کاری داشته باشید، نوتیفیکیشن ثبت علت ارسال می‌شود.</p>
+                <input type="time" id="setNotifyTime" class="form-input" value="21:00">
+            </div>
+
+            <div class="setting-card">
+                <label class="setting-card-title" for="setOvertimeMultiplier">ضریب اضافه کاری</label>
+                <p class="setting-card-desc">ضریب استاندارد ماده ۵۹ قانون کار ۴۰٪ فوق‌العاده است (معادل ۱.۴).</p>
+                <input type="number" step="0.1" id="setOvertimeMultiplier" class="form-input" value="1.4">
+            </div>
+
+            <div class="setting-card">
+                <label class="setting-card-title" for="setHourlyRate">دستمزد ساعتی عادی (اختیاری - تومان)</label>
+                <p class="setting-card-desc">برای محاسبه تخمینی مبلغ ریالی اضافه کاری در گزارش ماهانه.</p>
+                <input type="number" id="setHourlyRate" class="form-input" placeholder="مثلاً: ۷۵۰۰۰" value="0">
+            </div>
+
+            <div class="setting-card">
+                <span class="setting-card-title">سیستم اعلانات شبانه (Web Push)</span>
+                <p class="setting-card-desc">ارسال نوتیفیکیشن یادآوری به گوشی حتی هنگام بسته بودن برنامه.</p>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 6px;">
+                    <button id="btnEnablePush" class="alert-btn" style="background: var(--color-blue); color: #fff;">
+                        فعال‌سازی نوتیفیکیشن
+                    </button>
+                    <button id="btnTestPush" class="icon-btn" title="تست ارسال فوری" style="font-size: 0.85rem; color: var(--color-blue);">
+                        🔔 تست اعلان
+                    </button>
+                </div>
+            </div>
+
+            <button id="btnSaveSettings" class="btn-save-settings">ذخیره تنظیمات</button>
+        </div>
+    </section>
+
+    <!-- ==================== مودال ۱: ثبت و ویرایش عنوان اضافه کاری ==================== -->
+    <div id="reasonModal" class="modal-overlay">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 class="modal-title">ثبت عنوان / علت اضافه کاری</h3>
+                <button class="modal-close" id="btnCloseReasonModal">&times;</button>
+            </div>
+            <p id="reasonModalSub" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+                امروز اضافه کاری داشتید. لطفاً برای گزارش ماهانه علت آن را مشخص کنید:
+            </p>
+
+            <!-- تگ‌های سریع با یک کلیک -->
+            <div class="quick-tags">
+                <button type="button" class="quick-tag" data-tag="انبارگردانی">📦 انبارگردانی</button>
+                <button type="button" class="quick-tag" data-tag="تحویل پروژه">🚀 تحویل پروژه</button>
+                <button type="button" class="quick-tag" data-tag="بستن حساب‌ها">📊 بستن حساب‌ها</button>
+                <button type="button" class="quick-tag" data-tag="شیفت اضافه">⏱️ شیفت اضافه</button>
+                <button type="button" class="quick-tag" data-tag="جلسه اضطراری">🤝 جلسه کاری</button>
+            </div>
+
+            <input type="text" id="reasonTextInput" class="form-input" placeholder="یا عنوان دلخواه خود را بنویسید..." maxlength="100">
+
+            <button id="btnSubmitReason" class="btn-save-settings" style="width: 100%; margin-top: 14px;">
+                ثبت و تأیید
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== مودال ۲: ثبت دستی رکورد فراموش‌شده ==================== -->
+    <div id="manualEntryModal" class="modal-overlay">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 class="modal-title">ثبت دستی ورود و خروج</h3>
+                <button class="modal-close" id="btnCloseManualModal">&times;</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">تاریخ شمسی (مثال: ۱۴۰۵-۰۸-۱۲)</label>
+                    <input type="text" id="manualDateInput" class="form-input" placeholder="۱۴۰۵-۰۸-۱۲">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">ساعت ورود</label>
+                        <input type="time" id="manualCheckInInput" class="form-input" value="08:00">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">ساعت خروج</label>
+                        <input type="time" id="manualCheckOutInput" class="form-input" value="18:30">
+                    </div>
+                </div>
+
+                <div>
+                    <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">عنوان یا علت اضافه کاری</label>
+                    <input type="text" id="manualReasonInput" class="form-input" placeholder="علت اضافه کاری (اختیاری)">
+                </div>
+
+                <button id="btnSubmitManualEntry" class="btn-save-settings" style="width: 100%; margin-top: 8px;">
+                    افزودن به تاریخچه
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== مودال ۳: حل خروج ثبت‌نشده روز قبل ==================== -->
+    <div id="staleModal" class="modal-overlay">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 class="modal-title">تعیین ساعت خروج روز قبل</h3>
+                <button class="modal-close" id="btnCloseStaleModal">&times;</button>
+            </div>
+            <p id="staleModalDesc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+                ورود شما در روز قبل ثبت شده ولی خروج نزده‌اید. ساعت خروج تقریبی را مشخص کنید:
+            </p>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">ساعت خروج دیروز</label>
+                    <input type="time" id="staleCheckOutTimeInput" class="form-input" value="17:00">
+                </div>
+
+                <button id="btnSubmitStaleCheckOut" class="btn-save-settings" style="width: 100%;">
+                    ثبت خروج و بستن رکورد
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نوار ناوبری پایین صفحه (Bottom Nav) ==================== -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="tabHome">
+            <span class="nav-icon">⏱️</span>
+            <span>ثبت ساعت</span>
+        </button>
+        <button class="nav-item" data-tab="tabHistory">
+            <span class="nav-icon">📅</span>
+            <span>تاریخچه</span>
+        </button>
+        <button class="nav-item" data-tab="tabReports">
+            <span class="nav-icon">📊</span>
+            <span>گزارش ماه</span>
+        </button>
+        <button class="nav-item" data-tab="tabSettings">
+            <span class="nav-icon">⚙️</span>
+            <span>تنظیمات</span>
+        </button>
+    </nav>
+
+    <!-- لود اسکریپت اصلی ماژولار -->
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

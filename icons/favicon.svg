@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background rounded rectangle -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" />
+  
+  <!-- Outer glowing circle -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="url(#accentGrad)" stroke-width="24" stroke-dasharray="14 14" opacity="0.8" />
+  
+  <!-- Inner solid ring -->
+  <circle cx="256" cy="256" r="140" fill="#1e293b" stroke="#334155" stroke-width="8" />
+
+  <!-- Center clock hands & bolt -->
+  <path d="M256 160 V256 H320" fill="none" stroke="#10b981" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" />
+  <circle cx="256" cy="256" r="16" fill="#10b981" />
+
+  <!-- Plus / Overtime badge on corner -->
+  <circle cx="360" cy="150" r="44" fill="#10b981" />
+  <path d="M342 150 H378 M360 132 V168" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+</svg>

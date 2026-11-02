@@ -1,0 +1,42 @@
+{
+  "name": "ثبت ساعت و اضافه کاری",
+  "short_name": "اضافه کاری",
+  "description": "برنامه هوشمند و آفلاین ثبت ساعت ورود و خروج و محاسبه دقیق اضافه کاری با یک کلیک",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#10b981",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "fa",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "ثبت فوری تردد",
+      "short_name": "ثبت ساعت",
+      "description": "باز کردن سریع اپلیکیشن برای زدن ورود یا خروج",
+      "url": "/?action=punch",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "ثبت عنوان اضافه کاری",
+      "short_name": "عنوان دیروز",
+      "description": "ثبت عنوان اضافه کاری ثبت‌نشده",
+      "url": "/?action=reason",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

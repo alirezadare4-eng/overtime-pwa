@@ -1,0 +1,819 @@
+/* ==========================================================================
+   طراحی استایل موبایل‌فرست، تمیز و مدرن اپلیکیشن PWA اضافه کاری
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg-main: #090d16;
+    --bg-card: #131b2e;
+    --bg-card-hover: #1b2640;
+    --border-color: #233150;
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --color-green: #10b981;
+    --color-green-glow: rgba(16, 185, 129, 0.35);
+    --color-green-dark: #064e3b;
+
+    --color-red: #ef4444;
+    --color-red-glow: rgba(239, 68, 68, 0.35);
+    --color-red-dark: #7f1d1d;
+
+    --color-yellow: #f59e0b;
+    --color-yellow-bg: rgba(245, 158, 11, 0.12);
+    --color-yellow-border: rgba(245, 158, 11, 0.4);
+
+    --color-blue: #3b82f6;
+    --color-blue-bg: rgba(59, 130, 246, 0.15);
+
+    --nav-height: 68px;
+    --header-height: 64px;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-full: 9999px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    direction: rtl;
+    text-align: right;
+    min-height: 100vh;
+    padding-bottom: calc(var(--nav-height) + 20px);
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== هدر اصلی ==================== */
+.app-header {
+    height: var(--header-height);
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+}
+
+.brand-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+.header-date {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ==================== ساختار تب‌ها و صفحات ==================== */
+.tab-content {
+    display: none;
+    padding: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+    animation: fadeIn 0.25s ease-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== بنرها و هشدارهای هوشمند ==================== */
+.alert-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    animation: pulseNotice 2s infinite alternate;
+}
+
+@keyframes pulseNotice {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.01); }
+}
+
+.alert-yellow {
+    background: var(--color-yellow-bg);
+    border: 1px solid var(--color-yellow-border);
+    color: #fbbf24;
+}
+
+.alert-orange {
+    background: rgba(249, 115, 22, 0.15);
+    border: 1px solid rgba(249, 115, 22, 0.45);
+    color: #fb923c;
+}
+
+.alert-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.alert-btn {
+    background: #f59e0b;
+    color: #111827;
+    border: none;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s;
+}
+
+.alert-btn:active {
+    transform: scale(0.95);
+}
+
+/* ==================== بخش دکمه بسیار بزرگ اصلی ==================== */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 0 16px 0;
+}
+
+.punch-container {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0 20px 0;
+}
+
+/* حلقه موج‌دار پشت دکمه */
+.punch-ripple {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: ripple 2.4s infinite cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes ripple {
+    0% { transform: scale(0.92); opacity: 0.6; }
+    50% { transform: scale(1.12); opacity: 0.2; }
+    100% { transform: scale(0.92); opacity: 0.6; }
+}
+
+/* دکمه اصلی بزرگ */
+.big-punch-button {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: none;
+    font-family: inherit;
+    color: #ffffff;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+    user-select: none;
+    outline: none;
+}
+
+.big-punch-button:active {
+    transform: scale(0.93) !important;
+}
+
+/* حالت سبز: ثبت ورود */
+.big-punch-button.state-checkin {
+    background: radial-gradient(circle at 30% 30%, #34d399, #10b981 60%, #059669);
+    box-shadow: 0 12px 35px var(--color-green-glow);
+}
+
+.state-checkin + .punch-ripple {
+    background: radial-gradient(circle, var(--color-green-glow), transparent 70%);
+}
+
+/* حالت قرمز: ثبت خروج */
+.big-punch-button.state-checkout {
+    background: radial-gradient(circle at 30% 30%, #f87171, #ef4444 60%, #dc2626);
+    box-shadow: 0 12px 35px var(--color-red-glow);
+}
+
+.state-checkout + .punch-ripple {
+    background: radial-gradient(circle, var(--color-red-glow), transparent 70%);
+}
+
+.punch-icon {
+    font-size: 2.8rem;
+    line-height: 1;
+}
+
+.punch-text {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+.punch-hint {
+    font-size: 0.72rem;
+    font-weight: 400;
+    opacity: 0.85;
+}
+
+/* نشانگر وضعیت کارکرد زنده */
+.live-status-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 8px 18px;
+    border-radius: var(--radius-full);
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.pulse-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.pulse-dot.working {
+    background-color: var(--color-green);
+    box-shadow: 0 0 10px var(--color-green);
+    animation: blink 1.4s infinite;
+}
+
+.pulse-dot.idle {
+    background-color: var(--text-muted);
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.live-stopwatch {
+    font-size: 0.85rem;
+    color: var(--color-blue);
+    font-weight: 700;
+    margin-bottom: 24px;
+    min-height: 20px;
+}
+
+/* ==================== کارت‌های آمار اضافه کاری ==================== */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+}
+
+.metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: var(--color-blue);
+}
+
+.metric-card.highlight::before {
+    background: var(--color-green);
+}
+
+.metric-title {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.metric-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    direction: ltr;
+    text-align: right;
+}
+
+.metric-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* ==================== پیام Toast ثبت تردد ==================== */
+.toast-feedback {
+    position: fixed;
+    top: calc(var(--header-height) + 16px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #064e3b;
+    color: #a7f3d0;
+    border: 1px solid #059669;
+    padding: 12px 24px;
+    border-radius: var(--radius-full);
+    font-size: 0.92rem;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 100;
+    white-space: nowrap;
+}
+
+.toast-feedback.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ==================== صفحه تاریخچه ==================== */
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.btn-manual-add {
+    background: var(--color-blue);
+    color: #ffffff;
+    border: none;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: background-color 0.15s;
+}
+
+.history-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 8px;
+}
+
+.history-date {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.history-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 4px;
+    border-radius: 6px;
+    transition: color 0.15s;
+}
+
+.icon-btn:hover {
+    color: var(--text-primary);
+}
+
+.icon-btn.delete:hover {
+    color: var(--color-red);
+}
+
+.history-item-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    font-size: 0.82rem;
+}
+
+.history-field-label {
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.history-field-val {
+    color: var(--text-secondary);
+    font-weight: 600;
+    direction: ltr;
+    text-align: right;
+}
+
+.history-ot-badge {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+    font-weight: 700;
+}
+
+.history-reason-box {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.history-reason-text {
+    color: var(--text-secondary);
+}
+
+.history-reason-missing {
+    color: var(--color-yellow);
+    font-weight: 600;
+}
+
+/* ==================== صفحه گزارش ماهانه ==================== */
+.report-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.form-select, .form-input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    outline: none;
+}
+
+.form-select:focus, .form-input:focus {
+    border-color: var(--color-blue);
+}
+
+.report-summary-box {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.report-summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.payout-estimate {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px dashed rgba(16, 185, 129, 0.4);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.payout-amount {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #34d399;
+}
+
+.export-btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-export {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s;
+}
+
+.btn-export:active {
+    background: var(--border-color);
+}
+
+/* ==================== صفحه تنظیمات ==================== */
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.setting-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.setting-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.setting-card-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.btn-save-settings {
+    background: var(--color-green);
+    color: #064e3b;
+    border: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* ==================== مودال‌ها (Modals) ==================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal-sheet {
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    max-width: 600px;
+    padding: 24px 20px calc(var(--nav-height) + 20px) 20px;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.modal-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+/* تگ‌های آماده برای انتخاب سریع عنوان اضافه کاری */
+.quick-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 16px 0;
+}
+
+.quick-tag {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.quick-tag:active, .quick-tag.selected {
+    background: var(--color-blue-bg);
+    border-color: var(--color-blue);
+    color: #60a5fa;
+}
+
+/* ==================== نوار ناوبری پایین صفحه (Bottom Nav) ==================== */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 50;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 25%;
+    height: 100%;
+    transition: color 0.15s, transform 0.1s;
+}
+
+.nav-icon {
+    font-size: 1.4rem;
+}
+
+.nav-item.active {
+    color: var(--color-green);
+}
+
+.nav-item:active {
+    transform: scale(0.92);
+}
+
+/* ==================== استایل مخصوص پرینت PDF ==================== */
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+    }
+
+    .app-header, .bottom-nav, .export-btn-group, .report-filter-bar, .alert-banner {
+        display: none !important;
+    }
+
+    .tab-content {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .report-summary-box {
+        background: none !important;
+        border: 1px solid #ccc !important;
+        color: #000 !important;
+    }
+
+    .history-item {
+        background: none !important;
+        border: 1px solid #ddd !important;
+        color: #000 !important;
+        page-break-inside: avoid;
+    }
+}
