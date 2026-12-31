@@ -20,8 +20,8 @@ from urllib.parse import urlsplit, unquote
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get('OVERTIME_DB', str(ROOT / 'private' / 'attendance.sqlite3')))
 DEFAULTS = dict(normalWorkHours=8, hourlyRate=0,
-                overtimeMultiplier=1.4, geoFenceEnabled=True, companyLat=31.8432448,
-                companyLng=54.3574002, geoRadius=75, maxAccuracy=30,
+                overtimeMultiplier=1.4, geoFenceEnabled=False, companyLat=35.6892,
+                companyLng=51.3890, geoRadius=75, maxAccuracy=30,
                 notifyTime='21:00', pushEnabled=False, autoCutoffTime='20:30')
 IRAN = timezone(timedelta(hours=3, minutes=30))
 

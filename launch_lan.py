@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 TLS = ROOT / 'private' / 'mission-tls'
-HOST = '192.168.10.190'
+HOST = '127.0.0.1'
 
 
 def ready(port):
