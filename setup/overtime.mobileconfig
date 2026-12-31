@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadCertificateFileName</key>
+			<string>company-root.cer</string>
+			<key>PayloadContent</key>
+			<data>
+			MIIEPDCCAqSgAwIBAgIUGQmb9m1wIS9lONQRDwYvyCIIQ4gwDQYJ
+			KoZIhvcNAQELBQAwJDEiMCAGA1UEAwwZT3ZlcnRpbWUgTWlzc2lv
+			biBMQU4gUm9vdDAeFw0yNjExMDIwOTIyNDdaFw0zNjEwMzEwOTIy
+			NDdaMCQxIjAgBgNVBAMMGU92ZXJ0aW1lIE1pc3Npb24gTEFOIFJv
+			b3QwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQDQ9Kyw
+			fjPKdvDxuST7dQCgAl7lhWwhdXf+uek9m/yMAqbaeEBJ2SWoYMGn
+			0eaQYIeFTXgcyYu0AQ+x4CQ8Tq+0NkfZT1wERcCoESqr63x4zBuT
+			TJi/tFyhLzJCEmSq3w269ZCqpv+lUB/iVq6mZDnmTFGBb9sX0vwU
+			5arcm3OsctlEsPqvOPFhWD8QPk8cF9KX/uS8oiiG7O+tnNVbfFXt
+			p5JfLMRXPw6C8l2eEueG+rrQFYE/DLM2lRJUcaH9BMWehwtSfFhp
+			SC3Fwz/ekoRINqLdSXMJWT5XNwdfqC1s81a+TGHmcY2AMOlcJCTO
+			7ZL3jMzYLb6f4zOk5t3IRXWG/6y935FrceVHJDm/s256FCUOvmwW
+			Suxuxoa0VSbZwdKdGxwcIKNqAnva/MqHZDfWcaYAazL5hTVlz8fh
+			66PEHu3reeTj4vxgo+dftK5bxMHr8TJEGnr31ODiDkwcld1E0ekr
+			8dRvOe/c11auVeXh1d0x6jFfWQZ++yb0ejapa/sCAwEAAaNmMGQw
+			HQYDVR0OBBYEFDncbyV8fKuFXO0ICGRjRK48zXvbMB8GA1UdIwQY
+			MBaAFDncbyV8fKuFXO0ICGRjRK48zXvbMBIGA1UdEwEB/wQIMAYB
+			Af8CAQAwDgYDVR0PAQH/BAQDAgEGMA0GCSqGSIb3DQEBCwUAA4IB
+			gQCy++sJsaUT/3L1nHqSa1rimRfLQRjCEYSQ0b9KRBRKhDRLP0CQ
+			g3JXWGlLEE776zrqQIcvFU7bNQoAY16O2mRwB36CTaAGE9xag4Bx
+			cpteOBiQBV0yV9OqIkJGw73w1UkBbxFmM+5XhKEx2HOuRHPAFkJT
+			gcjlhNmReOaezhiBdXGlSoMLCjc1jJfcrBF1NioaRYBEEhinnYb9
+			uaiqUBGeVcrFujJ9D6yK1AqNaF4Tr3nbj3mRFWEktvrmTQU0Lx7O
+			rejkiuzK3kkTCdotb+6dLHtvMvuBmLlklTR3e35vyauDjaMCo9o3
+			QaXmOelpw1FnztIOlG8RSukw2OHVuASIkh0IE8YNZ2vPrNL3DGUI
+			fmh04ZBoiVrianU6kFyY0vZ+TpI7lEPpqy5XCh0Hy9ZVoW0qazGW
+			FLgNOlIDe7LyduI+eVwwvxY07RpZ2sRsdkBqBoU2NqkaIQ2VJkqd
+			pESwPlvfVPyH2UDoNvNQVs1VzG88Q8lLp5SdYGDF82bTwac=
+			</data>
+			<key>PayloadDisplayName</key>
+			<string>Overtime Mission LAN Root</string>
+			<key>PayloadIdentifier</key>
+			<string>lan.overtime.root.certificate</string>
+			<key>PayloadType</key>
+			<string>com.apple.security.root</string>
+			<key>PayloadUUID</key>
+			<string>280467D2-A217-4FB4-8CE7-64351EF0EA27</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDisplayName</key>
+	<string>Overtime Mission LAN Root</string>
+	<key>PayloadIdentifier</key>
+	<string>lan.overtime.root</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>E18D5CA3-166C-431C-9505-0EE3BD6C900F</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

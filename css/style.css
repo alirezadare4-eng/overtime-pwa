@@ -2,17 +2,16 @@
    طراحی استایل موبایل‌فرست، تمیز و مدرن اپلیکیشن PWA اضافه کاری
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
-    --bg-main: #090d16;
-    --bg-card: #131b2e;
-    --bg-card-hover: #1b2640;
-    --border-color: #233150;
+    --bg-main: #09090b;
+    --bg-card: #141418;
+    --bg-card-hover: #1c1c22;
+    --border-color: #27272a;
     
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
 
     --color-green: #10b981;
     --color-green-glow: rgba(16, 185, 129, 0.35);
@@ -26,8 +25,8 @@
     --color-yellow-bg: rgba(245, 158, 11, 0.12);
     --color-yellow-border: rgba(245, 158, 11, 0.4);
 
-    --color-blue: #3b82f6;
-    --color-blue-bg: rgba(59, 130, 246, 0.15);
+    --color-blue: #06b6d4;
+    --color-blue-bg: rgba(6, 182, 212, 0.15);
 
     --nav-height: 68px;
     --header-height: 64px;
@@ -60,9 +59,9 @@ body {
 /* ==================== هدر اصلی ==================== */
 .app-header {
     height: var(--header-height);
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(18, 18, 22, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
@@ -177,13 +176,150 @@ body {
     transform: scale(0.95);
 }
 
-/* ==================== بخش دکمه بسیار بزرگ اصلی ==================== */
+/* ==================== باکس درآمد و انگیزه مالی اضافه کاری (کانسپت ۳) ==================== */
+.earning-hero-box {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(245, 158, 11, 0.08) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.earning-box-tag {
+    font-size: 0.72rem;
+    color: #10b981;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.earning-box-amount {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #fafafa;
+    letter-spacing: -0.5px;
+}
+
+.earning-box-sub {
+    font-size: 0.65rem;
+    color: #a1a1aa;
+    display: block;
+    margin-top: 2px;
+}
+
+.earning-box-badge {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fbbf24;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+.earning-box-badge.active {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #10b981;
+    color: #34d399;
+}
+
+/* ==================== بخش دکمه بسیار بزرگ ارگونومیک (کانسپت ۳) ==================== */
 .hero-section {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 24px 0 16px 0;
+    padding: 8px 0 16px 0;
+}
+
+.exec-punch-container {
+    width: 100%;
+    max-width: 440px;
+    margin: 4px 0 16px 0;
+}
+
+.exec-punch-btn {
+    width: 100% !important;
+    height: 88px !important;
+    border-radius: 20px !important;
+    border: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    padding: 0 20px !important;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.exec-punch-btn:active {
+    transform: scale(0.98) !important;
+}
+
+.exec-punch-btn.state-checkin {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35) !important;
+}
+
+.exec-punch-btn.state-checkout {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%) !important;
+    box-shadow: 0 12px 28px rgba(239, 68, 68, 0.35) !important;
+}
+
+.exec-punch-icon {
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.exec-punch-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: right;
+    flex: 1;
+}
+
+.exec-punch-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+    color: #fff;
+}
+
+.exec-punch-subtitle {
+    font-size: 0.72rem;
+    opacity: 0.9;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 3px;
+}
+
+/* کارت‌های آمار کنتراست بالا (کانسپت ۳) */
+.exec-card {
+    background: #141418 !important;
+    border: 1px solid #27272a !important;
+    border-radius: 16px !important;
+    padding: 16px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+.exec-card.highlight {
+    border-color: rgba(16, 185, 129, 0.3) !important;
 }
 
 .punch-container {
@@ -313,11 +449,21 @@ body {
 }
 
 .live-stopwatch {
-    font-size: 0.85rem;
-    color: var(--color-blue);
-    font-weight: 700;
-    margin-bottom: 24px;
+    font-family: 'Vazirmatn', monospace;
+    font-feature-settings: 'tnum';
+    font-variant-numeric: tabular-nums;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #38bdf8;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    border-radius: var(--radius-full);
+    padding: 5px 16px;
+    margin-bottom: 12px;
     min-height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* ==================== کارت‌های آمار اضافه کاری ==================== */
@@ -744,9 +890,9 @@ body {
     left: 0;
     right: 0;
     height: var(--nav-height);
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(18, 18, 22, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--border-color);
     display: flex;
     justify-content: space-around;
@@ -817,3 +963,418 @@ body {
         page-break-inside: avoid;
     }
 }
+
+/* ==================== هدر و دکمه‌های پرسنل و سرپرست ==================== */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    padding: 5px 12px;
+    color: var(--text-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    max-width: 135px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-chip:hover {
+    background: rgba(51, 65, 85, 0.9);
+    border-color: var(--color-blue);
+}
+
+.supervisor-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.25));
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: var(--radius-full);
+    padding: 5px 11px;
+    color: #fde68a;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.supervisor-pill-btn:hover {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.35));
+    border-color: #f59e0b;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
+}
+
+.badge-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    background: var(--color-red);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    border-radius: 999px;
+    line-height: 1;
+}
+
+/* ==================== استایل موقعیت مکانی GPS (Geofencing) ==================== */
+.geo-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    padding: 6px 14px;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    margin-top: 10px;
+    transition: all 0.2s;
+}
+
+.geo-status-badge.in-office {
+    border-color: rgba(16, 185, 129, 0.4);
+    background: rgba(6, 78, 59, 0.3);
+    color: #6ee7b7;
+}
+
+.geo-status-badge.out-office {
+    border-color: rgba(239, 68, 68, 0.4);
+    background: rgba(127, 29, 29, 0.3);
+    color: #fca5a5;
+}
+
+.geo-dot-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-blue);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.geo-status-badge.in-office .geo-dot-pulse {
+    background: var(--color-green);
+    box-shadow: 0 0 8px var(--color-green);
+}
+
+.geo-status-badge.out-office .geo-dot-pulse {
+    background: var(--color-red);
+    box-shadow: 0 0 8px var(--color-red);
+}
+
+.btn-location-capture {
+    width: 100%;
+    margin-top: 10px;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px dashed var(--color-blue);
+    border-radius: var(--radius-md);
+    color: #93c5fd;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-location-capture:hover {
+    background: rgba(59, 130, 246, 0.25);
+    border-style: solid;
+}
+
+/* ==================== بنر تاییدیه اضافه کاری ==================== */
+.approval-status-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin: 12px auto 0 auto;
+    max-width: 460px;
+    font-size: 0.8rem;
+    color: #fde68a;
+}
+
+/* ==================== کارتابل تاییدیه سرپرست ==================== */
+.modal-sheet.modal-fullscreen {
+    max-width: 600px;
+    height: 90vh;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.supervisor-filter-bar {
+    display: flex;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.5);
+    padding: 6px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    margin: 12px 0;
+}
+
+.sup-tab-btn {
+    flex: 1;
+    padding: 7px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sup-tab-btn.active {
+    background: var(--bg-card);
+    color: var(--color-green);
+    border: 1px solid var(--border-color);
+}
+
+.supervisor-cards-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 2px;
+}
+
+.sup-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.2s;
+}
+
+.sup-card.pending {
+    border-left: 4px solid var(--color-yellow);
+}
+
+.sup-card.approved {
+    border-left: 4px solid var(--color-green);
+}
+
+.sup-card.rejected {
+    border-left: 4px solid var(--color-red);
+}
+
+.sup-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sup-card-user {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sup-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+}
+
+.sup-badge.pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.sup-badge.approved {
+    background: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.sup-badge.rejected {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.sup-card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    background: rgba(9, 13, 22, 0.5);
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+}
+
+.sup-reason-box {
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    background: rgba(30, 41, 59, 0.4);
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border-color);
+}
+
+.sup-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.btn-sup-action {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.btn-sup-action:active {
+    transform: scale(0.96);
+}
+
+.btn-sup-approve {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #ffffff;
+}
+
+.btn-sup-reject {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+}
+
+.btn-sup-approve:hover {
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+.btn-sup-reject:hover {
+    background: rgba(239, 68, 68, 0.3);
+}
+.account-screen { position:fixed; inset:0; z-index:10000; background:rgba(7,12,22,.97); display:flex; align-items:flex-start; justify-content:center; overflow-y:auto; padding:32px 16px; }
+.account-card { width:100%; max-width:430px; background:var(--bg-card,#162130); color:var(--text-primary,#fff); padding:24px; border-radius:22px; border:1px solid #334155; box-shadow:0 12px 50px #0005; }
+.account-card h2 { font-size:1.25rem; margin-bottom:16px; }
+.account-card h3 { font-size:1rem; margin:20px 0 10px; }
+.account-card p,.account-card small { line-height:1.9; }
+.account-card label { display:block; margin:14px 0; font-size:.85rem; }
+.account-card input,.account-card select { margin-top:6px; width:100%; }
+.account-button { display:block; padding:12px 18px; border-radius:12px; background:#34d399; color:#06241c; border:0; cursor:pointer; font:inherit; width:100%; margin-top:12px; }
+.account-button:disabled { opacity:.5; cursor:wait; }
+.account-button.secondary { background:#334155; color:white; }
+.account-error { color:#fbbf24; min-height:25px; overflow-wrap:anywhere; }
+.account-actions { display:flex; gap:10px; }
+
+/* Work location selection shares the existing attendance form. */
+.work-type-controls { width:100%; margin-bottom:14px; text-align:right; }
+.work-type-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.work-type-tabs button { padding:12px 4px; border:1px solid var(--border-color,#334155); border-radius:12px; background:var(--bg-card,#162130); color:var(--text-primary,#fff); font:inherit; font-size:.8rem; cursor:pointer; }
+.work-type-tabs button.selected { border-color:var(--color-green,#34d399); background:#065f4640; color:var(--color-green,#34d399); }
+.work-type-tabs button:disabled { cursor:default; opacity:.65; }
+.work-type-tabs button.selected:disabled { opacity:1; }
+.work-type-tabs button:focus-visible { outline:2px solid #34d399; outline-offset:2px; }
+.work-type-note { font-size:.75rem; color:var(--text-muted); margin:8px 0; }
+.work-type-controls label { display:block; margin:10px 0 6px; font-size:.85rem; }
+.work-type-controls textarea { resize:vertical; min-height:90px; width:100%; }
+.work-type-controls [hidden] { display:none; }
+.geo-status-badge.unrestricted { color:#67e8f9; border-color:#155e75; }
+.work-details span { white-space:pre-wrap; overflow-wrap:anywhere; }
+.work-details p { margin:8px 0; }
+.work-location-missing { color:var(--color-yellow,#fbbf24); }
+
+/* Quick User Switcher */
+.quick-switcher-section { margin: 16px 0 12px; }
+.quick-switcher-title { font-size: 0.85rem; color: var(--text-secondary, #94a3b8); margin-bottom: 10px; font-weight: 600; }
+.quick-user-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; max-height: 230px; overflow-y: auto; padding: 4px; }
+.quick-user-card { background: rgba(255, 255, 255, 0.04); border: 1.5px solid #334155; border-radius: 14px; padding: 12px 8px; text-align: center; cursor: pointer; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.quick-user-card:hover { border-color: #3b82f6; background: rgba(59, 130, 246, 0.08); transform: translateY(-2px); }
+.quick-user-card.selected { border-color: #10b981; background: rgba(16, 185, 129, 0.12); box-shadow: 0 0 12px rgba(16, 185, 129, 0.25); }
+.quick-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: bold; }
+.quick-avatar.user-avatar { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3); }
+.quick-avatar.admin-avatar { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3); }
+.quick-user-info { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.quick-user-name { font-size: 0.85rem; font-weight: bold; color: var(--text-primary, #fff); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.quick-user-role { font-size: 0.7rem; color: var(--text-muted, #94a3b8); margin-top: 2px; }
+
+/* Supervisor Presence Board */
+.presence-board-card { background: var(--bg-card, #162130); border: 1px solid #334155; border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+.presence-board-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.presence-board-title { font-size: 0.92rem; font-weight: 700; color: var(--text-primary, #fff); }
+.presence-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.presence-card { background: rgba(255, 255, 255, 0.03); border: 1px solid #334155; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; position: relative; overflow: hidden; }
+.presence-card.status-office { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.05); }
+.presence-card.status-remote { border-color: rgba(59, 130, 246, 0.5); background: rgba(59, 130, 246, 0.05); }
+.presence-card.status-mission { border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.05); }
+.presence-card.status-offline { opacity: 0.6; }
+.presence-card-top { display: flex; align-items: center; justify-content: space-between; }
+.presence-name { font-size: 0.84rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.presence-tag { font-size: 0.68rem; padding: 2px 6px; border-radius: 6px; font-weight: 600; }
+.presence-tag.office { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.presence-tag.remote { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+.presence-tag.mission { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.presence-tag.offline { background: rgba(148, 163, 184, 0.2); color: #94a3b8; }
+.presence-time { font-size: 0.74rem; color: var(--text-muted, #94a3b8); margin-top: 2px; }
+.presence-duration { font-size: 0.78rem; font-weight: 600; color: #38bdf8; }
+
+/* Supervisor Summary Grid */
+.sup-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.sup-summary-box { background: var(--bg-card, #162130); border: 1px solid #334155; border-radius: 14px; padding: 12px 10px; text-align: center; }
+.sup-sum-label { display: block; font-size: 0.74rem; color: var(--text-muted, #94a3b8); margin-bottom: 4px; }
+.sup-sum-val { font-size: 0.95rem; font-weight: 800; color: #fff; }
+.sup-summary-box.highlight-money .sup-sum-val { color: var(--color-green, #34d399); }
+
+/* Supervisor Controls Card */
+.sup-controls-card { background: var(--bg-card, #162130); border: 1px solid #334155; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+@font-face{font-family:Vazirmatn;src:url(Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(Vazirmatn-Medium.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(Vazirmatn-Bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{--bg-main:#f5f5f9;--bg-card:#fff;--bg-card-hover:#f1f1f7;--border-color:#dddde8;--text-primary:#1c1d29;--text-secondary:#505366;--text-muted:#626477;--color-green:#5041a8;--color-blue:#5341a8;--color-yellow:#86601b;--ink:#222332;--violet:#5944b4;--lilac:#eeebfb}
+body,button,input,textarea,select{font-family:Vazirmatn,Tahoma,sans-serif}
+.app-header,.bottom-nav,.modal-sheet,.account-card,.history-item,.form-input,.form-select,.sup-controls-card,.presence-board-card,.sup-sum-box,.setting-card,.metric-card,.report-summary-card{background:var(--bg-card);color:var(--text-primary);border-color:var(--border-color);box-shadow:none}
+.app-header{padding-inline:max(14px,calc((100vw - 700px)/2))}.brand-icon{display:none}.brand-title{color:var(--ink)}.brand::before{content:"◷";color:white;background:var(--ink);border-radius:10px;padding:2px 8px;font:24px/1.4 sans-serif}
+.tab-content{max-width:720px}.user-chip,.more-menu summary{background:var(--bg-card-hover);color:var(--ink);border:0}.more-menu{position:relative}.more-menu summary{cursor:pointer;list-style:none;padding:6px 10px;border-radius:10px}.more-menu div{position:absolute;inset-inline-end:0;min-width:140px;padding:6px;background:white;border:1px solid var(--border-color);border-radius:12px;z-index:55}.more-menu button{display:block;width:100%;padding:9px;background:transparent;color:var(--ink);border:0}
+.secondary-nav,body[data-role=admin] .nav-item[data-tab=tabHome],body[data-role=admin] .nav-item[data-tab=tabHistory],#btnOpenSupervisorLogin,.nav-icon{display:none}
+.bottom-nav{justify-content:center;gap:8px}.nav-item{max-width:200px}.nav-item.active{color:var(--violet);background:var(--lilac);border-radius:12px}
+.exec-hero-section{align-items:stretch;background:white;border:1px solid var(--border-color);border-radius:22px;padding:clamp(18px,5vw,32px);gap:8px}
+.exec-hero-section h1{font-size:1.7rem;color:var(--ink)}.timer-line{display:flex;align-items:center;gap:14px;margin-bottom:14px}.timer-line strong{font-size:clamp(2.4rem,8vw,3.4rem);font-weight:600;line-height:1.3;color:var(--violet);direction:ltr;font-variant-numeric:tabular-nums}.timer-line span{font-size:.85rem;color:var(--text-muted)}
+.exec-punch-container,.work-type-controls{max-width:none;width:100%}.exec-punch-container{margin:10px 0 0}.work-type-tabs button{background:var(--bg-card-hover);border-color:transparent}.work-type-tabs button.selected{background:var(--lilac);color:var(--violet);border-color:var(--lilac)}
+#bigPunchButton{background:var(--ink)!important;box-shadow:none!important;height:58px!important;border-radius:14px!important;justify-content:center!important}#bigPunchButton::before,#bigPunchButton::after,#punchIcon,#punchHint,.live-status-pill{display:none}#bigPunchButton .exec-punch-info{align-items:center}
+.form-input,.form-select{color:var(--ink)}.account-screen{background:var(--bg-main)}.account-card{border-color:var(--border-color)}.quick-user-card,.quick-avatar.user-avatar,.quick-avatar.admin-avatar{background:var(--lilac);color:var(--violet);box-shadow:none}.quick-user-name,.history-item,.modal-title{color:var(--ink)}
+.filter-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:10px}.filter-fields label{font-size:.83rem;color:var(--text-secondary)}.filter-fields select{width:100%;margin-top:4px}
+.batch-button,.request-actions button,#btnSubmitReason{font:inherit;border:0;border-radius:11px;padding:9px 14px;cursor:pointer}.batch-button,#btnSubmitReason{background:var(--ink)!important;color:white!important}.batch-button{margin-top:12px}.batch-button:disabled{opacity:.45;cursor:default}
+.person-heading{margin:16px 0 6px;font-size:1rem}.person-heading small,.request-row small{color:var(--text-muted)}.request-row{padding:15px;background:white;border:1px solid var(--border-color);border-radius:14px;margin-bottom:8px;overflow-wrap:anywhere}.request-row header,.request-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.request-row header small{margin-inline-start:auto}.request-check{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:36px}.request-check input{width:18px;height:18px;accent-color:var(--violet)}.request-time{margin:6px 0;color:var(--text-secondary)}.request-time b{color:var(--violet)}.request-actions{margin-top:12px}.request-actions button{background:var(--bg-card-hover);color:var(--ink)}.request-actions button:first-child{background:var(--lilac);color:var(--violet)}.team-board{margin-top:16px}.team-board summary{cursor:pointer;padding:10px}
+.sup-summary-grid{display:none}.sup-tab-btn,.sup-tab-btn.active,.quick-tag{color:var(--ink);background:var(--bg-card-hover);border-color:var(--border-color)}.sup-tab-btn.active{color:var(--violet);background:var(--lilac)}.modal-sheet .form-input,.account-card .form-input{background:var(--bg-card-hover)}
+[hidden]{display:none!important}
