@@ -14,7 +14,13 @@ export const DB = {
         } catch {
             throw new Error('ارتباط با سرور قطع است؛ ثبت انجام نشد. پس از اتصال دوباره تلاش کنید یا درخواست بررسی بفرستید.');
         }
-        const result = await response.json();
+        const rawText = await response.text();
+        let result = {};
+        try {
+            result = rawText ? JSON.parse(rawText) : {};
+        } catch {
+            throw new Error('سرور بک‌اند در این آدرس فعال نیست (مثلاً روی GitHub Pages). برای ورود و ذخیره واقعی، برنامه را روی سرور Python (localhost:5000) یا Cloudflare اجرا کنید.');
+        }
         if (!response.ok) {
             if (response.status === 401 && path !== 'login') window.dispatchEvent(new Event('session-expired'));
             throw new Error(result.error || 'عملیات انجام نشد.');
