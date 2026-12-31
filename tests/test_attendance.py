@@ -38,7 +38,7 @@ class AttendanceTests(unittest.TestCase):
             with client.open(request) as response: return response.status,json.load(response)
         except urllib.error.HTTPError as error: return error.code,json.load(error)
     def loc(self,t='2026-11-03T04:30:00Z',**kw):
-        return dict(lat=31.8432448,lng=54.3574002,accuracy=5,capturedAt=t,**kw)
+        return dict(lat=35.6892,lng=51.3890,accuracy=5,capturedAt=t,**kw)
     def punch(self,t='2026-11-03T04:30:00Z',loc=None):
         return self.call(self.worker,'check-in',{'date':'1405-08-12','timestamp':t})
     def completed(self):
